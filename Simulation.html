@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בין שני זמנים: סימולציה בנושא זכויות הילד</title>
+<meta name="claude:search" content="סימולציה אינטראקטיבית בעברית לבני נוער על זכויות הילד. בהתחלה בוחרים שם ומגדר ואת התקופה: ילד מימינו או ילד עובד ממפעל טקסטיל ב־1842. אחר כך מתכתבים בצ'אט חופשי עם הדמות מהצד השני של הזמן, ובסוף מקבלים סיכום זכויות לפי אמנת האו״ם ושאלת רפלקציה. עיצוב מינימליסטי ועכשווי. דומה לסיפור אינטראקטיבי חינוכי.">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f6;--fg:#14202e;--mut:#566273;--card:#fff;--line:#d5dae0;--now:#0f6b73;--past:#9a7424;--pastbg:#ece7da;--nowbg:#dcebec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1318;--fg:#e6e9ee;--mut:#9aa6b6;--card:#171e26;--line:#2a3441;--now:#5fc0c8;--past:#d4ab52;--pastbg:#2a261b;--nowbg:#13292b}}
+:root[data-theme="dark"]{--bg:#0e1318;--fg:#e6e9ee;--mut:#9aa6b6;--card:#171e26;--line:#2a3441;--now:#5fc0c8;--past:#d4ab52;--pastbg:#2a261b;--nowbg:#13292b}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Heebo,system-ui,sans-serif;line-height:1.6;font-size:17px}
+#app{max-width:640px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:clamp(2rem,7vw,3rem);font-weight:800;line-height:1.1;margin:6vh 0 16px;letter-spacing:-.01em}
+h2{font-size:1.4rem;font-weight:600;margin:20px 0 8px}
+p{margin:0 0 16px;color:var(--mut)}
+.lead{font-size:1.1rem;max-width:34em}
+label.f{display:block;font-weight:600;margin:22px 0 8px}
+input[type=text],textarea{width:100%;padding:12px;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px}
+textarea{resize:vertical;min-height:110px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:120px;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.btn{padding:13px 22px;border:1px solid var(--fg);background:transparent;color:var(--fg);border-radius:6px;font:inherit;cursor:pointer}
+.btn.solid{background:var(--fg);color:var(--bg)}.btn:disabled{opacity:.4;cursor:default}
+.go{margin-top:28px}
+.err{color:#b3261e;margin-top:10px}
+@media (prefers-color-scheme:dark){.err{color:#ff8a80}}
+.stage{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 4px 14px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.who{display:flex;align-items:center;gap:10px;opacity:.5;transition:opacity .3s}
+.who.on{opacity:1}.who svg{width:42px;height:42px}
+.who small{display:block;color:var(--mut);font-size:.8rem;line-height:1.2}.who strong{font-weight:600}
+.now{color:var(--now)}.past{color:var(--past)}
+.bridge{flex:1;height:1px;margin:0 14px 18px;background:linear-gradient(90deg,var(--now),var(--past))}
+.dots{display:flex;gap:6px;padding:12px 4px 4px}.dots i{height:3px;flex:1;background:var(--line);transition:background .4s}.dots i.d{background:var(--fg)}
+.tray{display:flex;gap:6px;flex-wrap:wrap;padding:4px;color:var(--mut);font-size:.85rem;align-items:center;min-height:30px}
+.tray i{font-style:normal;border:1px solid var(--now);color:var(--now);border-radius:20px;padding:1px 10px}
+.chat{display:flex;flex-direction:column;gap:12px;padding:12px 0}
+.b{max-width:86%;padding:12px 16px;border-radius:4px 16px 16px 16px;animation:in .3s;color:var(--fg);white-space:pre-wrap}
+.b.now{background:var(--nowbg);align-self:flex-start}
+.b.past{background:var(--pastbg);align-self:flex-start}
+.b.me{align-self:flex-end;border-radius:16px 4px 16px 16px;background:var(--card);border:1px solid var(--line)}
+.b.ty{display:flex;gap:5px;width:64px}.ty i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bl 1s infinite}.ty i:nth-child(2){animation-delay:.2s}.ty i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.25}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card{border-inline-start:4px solid var(--now);background:var(--card);padding:12px 16px;border-radius:2px 6px 6px 2px;animation:in .4s;margin:6px 0}
+.card b{display:block;color:var(--now)}.card span{color:var(--mut);font-size:.95rem}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px;border-top:1px solid var(--line);margin-top:8px}
+.row{display:flex;gap:8px;align-items:flex-end}.row textarea{min-height:48px;height:48px;resize:none}
+.sum{display:grid;gap:10px;margin:20px 0}
+.note{font-size:.9rem;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.lnk{background:none;border:0;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline;padding:6px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var R={32:["סעיף 32","הגנה מפני ניצול כלכלי ומעבודה שמסכנת את הילד או מונעת ממנו ללמוד."],24:["סעיף 24","הזכות לבריאות ולהגנה מפני פגיעה."],28:["סעיף 28","הזכות לחינוך."],31:["סעיף 31","הזכות למנוחה, למשחק ולפנאי."],12:["סעיף 12","הזכות להישמע, ושדעתו של הילד תילקח בחשבון."]};
+var T=[[32,"working hours, the early start, pay, and who decided the child should work"],[24,"safety and health at work, injuries, tiredness, who cares if a child gets hurt"],[28,"school, learning to read, and time to study"],[31,"rest, play, and free time"],[12,"being listened to, and what the child wants for their future"]];
+var NAMES={now:{f:"מאיה",m:"איתי"},past:{f:"מרי",m:"תומאס"}};
+var P='<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><circle cx="32" cy="22" r="11"/><path d="M10 64c0-17 10-26 22-26s22 9 22 26z"/>';
+var AVN=P+'</svg>',AVP=P+'<path d="M19 17c2-10 24-10 26 0z" opacity=".55"/></svg>';
+var app=document.getElementById("app"),st,hist,sample=null,busy=false;
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function $(i){return document.getElementById(i)}
+function seg(opts,val,on){
+  var d=h("div","seg");d.dataset.v=val;
+  opts.forEach(function(o){var b=h("button",0,o[1]);b.type="button";b.setAttribute("aria-pressed",o[0]==val);
+    b.onclick=function(){d.dataset.v=o[0];[].forEach.call(d.children,function(c){c.setAttribute("aria-pressed",c===b)});if(on)on(o[0])};d.appendChild(b)});
+  return d;
+}
+function home(){
+  app.innerHTML="";
+  app.appendChild(h("h1",0,"בין שני זמנים"));
+  app.appendChild(h("p","lead","שיחה בין שני ילדים שמפרידות ביניהם יותר ממאה שמונים שנה. קודם נכיר אותך, ואז תתכתב בחופשיות עם הדמות מהצד השני של הזמן."));
+  var nm=h("input");nm.type="text";nm.id="nm";nm.maxLength=20;nm.setAttribute("aria-label","השם שלך");nm.placeholder="השם שלך";
+  var l1=h("label","f","איך קוראים לך?");l1.setAttribute("for","nm");
+  var g1=seg([["f","בת"],["m","בן"]],"f");
+  var e1=seg([["now","ילד או ילדה מימינו (2026)"],["past","ילד או ילדה עובדים בשנת 1842"]],"now");
+  var g2=seg([["f","בת"],["m","בן"]],"m");
+  app.appendChild(l1);app.appendChild(nm);
+  app.appendChild(h("label","f","אני"));app.appendChild(g1);
+  app.appendChild(h("label","f","אני רוצה להיות"));app.appendChild(e1);
+  app.appendChild(h("label","f","הדמות שאפגוש היא"));app.appendChild(g2);
+  var go=h("button","btn solid go","להתחיל את השיחה");
+  var er=h("div","err");er.setAttribute("role","alert");
+  go.onclick=async function(){
+    var name=nm.value.trim();er.textContent="";
+    if(!name){er.textContent="כתוב או כתבי איך קוראים לך.";nm.focus();return}
+    go.disabled=true;
+    try{
+      if(!window.claude||!claude.use)throw 0;
+      sample=await claude.use("sample");
+      if(!sample)throw 0;
+    }catch(e){er.textContent="שיחה חופשית עובדת רק כשהעמוד נפתח דרך claude.ai עם הרשאת התכתבות.";go.disabled=false;return}
+    var ue=e1.dataset.v,ne=ue=="now"?"past":"now";
+    st={u:{name:name,g:g1.dataset.v,era:ue},n:{g:g2.dataset.v,era:ne},i:0,c:0,got:[]};
+    st.n.name=NAMES[ne][st.n.g];
+    start(go);
+  };
+  app.appendChild(go);app.appendChild(er);
+  app.appendChild(h("p","note","הסימולציה מבוססת על אמנת האו״ם לזכויות הילד. הדמות שאתה מתכתב איתה מדומיינת ומנוהלת על ידי בינה מלאכותית, וההקשר ההיסטורי מבוסס על התקופה."));
+}
+function sys(){
+  var u=st.u,n=st.n,past=n.era=="past";
+  return "You are role-playing "+n.name+", a "+(n.g=="f"?"girl":"boy")+" "+(past?"aged 12, a child worker in a Manchester cotton mill in 1842 (Industrial Revolution). You have never heard of children's rights. You speak simply, with period-appropriate details (long shifts, cleaning machinery, low pay, little school, Sundays off) and no modern concepts.":"aged 15, living in Tel Aviv in 2026. You are curious, warm and not preachy, and you know about the UN Convention on the Rights of the Child (1989) from school.")+
+  "\nThe user is "+u.name+", a "+(u.g=="f"?"girl":"boy")+(u.era=="past"?" aged 12, a child worker from 1842.":" aged about 15, from 2026.")+" You are chatting across time in an online chat, inside a school simulation about children's rights for teens aged 12-18."+
+  "\nRules: Reply only in Hebrew with correct gender grammar (you are "+(n.g=="f"?"female":"male")+", the user is "+(u.g=="f"?"female":"male")+"). Use the user's name occasionally. Each reply is 1-3 short sentences in a natural chat voice: no emojis, no lists, no preaching, no graphic violence. Stay in character and never mention AI or a simulation. React to what the user actually wrote, and sometimes ask a question back. If the user goes off-topic or writes something inappropriate, steer back gently in character. Keep historical facts accurate, and be vague when unsure. The conversation moves through topics in order; follow the stage note in square brackets, and never reveal it.";
+}
+function note(){return "\n[Stage note, not from the user: current topic is "+T[st.i][1]+". Answer what the user said first, then steer gently toward the topic if needed."+(st.c>=1?" This is the last exchange on this topic, so wrap it up naturally without opening a new topic.":"")+"]"}
+function shell(){
+  var u=st.u,n=st.n;
+  app.innerHTML="";
+  function w(p,id){var d=h("div","who "+p.era);d.id=id;d.innerHTML=(p.era=="past"?AVP:AVN)+"<div><strong></strong><small>"+(p.era=="past"?"1842":"2026")+"</small></div>";d.querySelector("strong").textContent=p.name;return d}
+  var s=h("div","stage");s.appendChild(w(u,"w-u"));s.appendChild(h("div","bridge"));s.appendChild(w(n,"w-n"));app.appendChild(s);
+  var d=h("div","dots");d.id="dots";for(var i=0;i<5;i++)d.appendChild(h("i"));app.appendChild(d);
+  var t=h("div","tray","אוסף הזכויות שלך ריק עדיין");t.id="tray";app.appendChild(t);
+  var c=h("div","chat");c.id="chat";app.appendChild(c);
+  var bar=h("div","bar");bar.id="bar";
+  var row=h("div","row"),ta=h("textarea");ta.id="msg";ta.rows=1;ta.setAttribute("aria-label","ההודעה שלך");ta.placeholder="כתוב כאן ולחץ Enter לשליחה";
+  var sd=h("button","btn solid","שליחה");sd.id="sd";
+  ta.onkeydown=function(e){if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+  sd.onclick=send;row.appendChild(ta);row.appendChild(sd);bar.appendChild(row);
+  var fin=h("button","lnk","לסיים ולעבור לסיכום");fin.id="fin";fin.hidden=true;fin.onclick=end;bar.appendChild(fin);
+  app.appendChild(bar);
+}
+function bub(cls,txt){var b=h("div","b "+cls,txt);$("chat").appendChild(b);b.scrollIntoView({behavior:"smooth",block:"end"});return b}
+function setBusy(v){busy=v;$("msg").disabled=v;$("sd").disabled=v;if(!v&&!$("bar").hidden)$("msg").focus()}
+function speak(on){$("w-n").classList.toggle("on",on);$("w-u").classList.toggle("on",!on)}
+async function turn(content,shown,retry){
+  if(!retry){hist.push({role:"user",content:content});if(shown)bub("me",shown)}
+  setBusy(true);speak(true);
+  var b=h("div","b ty "+st.n.era);b.innerHTML="<i></i><i></i><i></i>";$("chat").appendChild(b);b.scrollIntoView({behavior:"smooth",block:"end"});
+  try{
+    var r=await sample(hist.map(function(x){return{role:x.role,content:x.content}}),{cache:false});
+    var tx=(r&&r.text||"").trim();if(!tx)throw{code:"empty"};
+    hist.push({role:"assistant",content:tx});
+    b.className="b "+st.n.era;b.textContent=tx;b.scrollIntoView({behavior:"smooth",block:"end"});
+    speak(false);setBusy(false);after();
+  }catch(e){
+    b.remove();speak(false);setBusy(false);
+    var m=e&&e.code=="not_granted"?"כדי להתכתב צריך לאשר את ההרשאה שמופיעה בחלון.":e&&e.code=="rate_limited"?"יש עומס כרגע. אפשר לנסות שוב בעוד רגע.":"משהו השתבש בשליחה.";
+    var d=h("div","b "+st.n.era,m+" ");var rb=h("button","lnk","לנסות שוב");rb.onclick=function(){d.remove();hist.pop();turn(content,null,false)};
+    hist.pop();d.appendChild(rb);$("chat").appendChild(d);
+  }
+}
+function start(btn){
+  shell();hist=[];
+  turn(sys()+"\n\n[Stage note, not from the user: start the conversation. Introduce yourself briefly by name, say you are surprised to be talking across time, then bring up this topic from your own world and ask the user a question: "+T[0][1]+".]",null).then(function(){btn=null});
+}
+function send(){
+  if(busy)return;var ta=$("msg"),v=ta.value.trim();if(!v)return;ta.value="";
+  st.c++;turn(v+note(),v);
+}
+function after(){
+  var dots=$("dots").children;for(var k=0;k<5;k++)dots[k].className=k<=st.i?"d":"";
+  if(st.c>=2)reveal();
+}
+function reveal(){
+  var r=T[st.i][0],chat=$("chat"),c=h("div","card");
+  c.appendChild(h("b",0,R[r][0]));c.appendChild(h("span",0,R[r][1]));chat.appendChild(c);
+  st.got.push(r);var t=$("tray");if(st.got.length==1)t.textContent="";t.appendChild(h("i",0,R[r][0]));
+  $("fin").hidden=false;$("bar").hidden=true;
+  var last=st.i>=4,nx=h("button","btn solid",last?"לסיכום":"להמשיך בשיחה");
+  nx.onclick=function(){nx.remove();if(last){end();return}
+    st.i++;st.c=0;$("bar").hidden=false;
+    turn("[Stage note, not from the user: open a new topic: "+T[st.i][1]+". Say one or two sentences that bring it up naturally from your own world, then ask the user a question.]",null)};
+  chat.appendChild(nx);nx.scrollIntoView({behavior:"smooth",block:"end"});
+}
+function end(){
+  var u=st.u,n=st.n;app.innerHTML="";
+  app.appendChild(h("h1",0,"מה נשאר מהשיחה"));
+  app.appendChild(h("p","lead",st.got.length?"בשיחה עם "+n.name+" נגעת ב"+(st.got.length==1?"זכות אחת":st.got.length+" זכויות")+". כך הן מנוסחות באמנה:":"עוד לא הגעת לזכות מסוימת, ואפשר תמיד להתחיל מחדש ולהעמיק את השיחה."));
+  var s=h("div","sum");
+  st.got.forEach(function(r){var c=h("div","card");c.appendChild(h("b",0,R[r][0]));c.appendChild(h("span",0,R[r][1]));s.appendChild(c)});
+  app.appendChild(s);
+  app.appendChild(h("h2",0,"שאלה למחשבה"));
+  app.appendChild(h("p",0,u.era=="now"?u.name+", איזו זכות היה לך הכי קשה לדמיין שאין לך, ולמה?":u.name+", אם היית יכול לספר ל"+n.name+" דבר אחד על החיים שלך שהיא או הוא לא יודעים, מה זה היה?"));
+  var ta=h("textarea");ta.setAttribute("aria-label","התשובה שלך");ta.placeholder="כתוב כאן. התשובה נשארת רק אצלך ולא נשלחת לשום מקום.";app.appendChild(ta);
+  app.appendChild(h("p","note","בבריטניה, חוק המפעלים של 1833 היה מהחוקים הראשונים שהגבילו עבודת ילדים, והמשיכו אחריו חוקים נוספים. ההגנה על ילדים נבנתה לאט, ובאמנת האו״ם היא קיבלה מעמד עולמי ב־1989. עד היום יש בעולם יותר ממאה מיליון ילדים עובדים."));
+  var b=h("button","btn solid go","להתחיל מחדש");b.onclick=home;app.appendChild(b);
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
